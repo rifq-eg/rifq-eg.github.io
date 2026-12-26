@@ -1,0 +1,88 @@
+/* Meaning of the word */
+.meaning {
+  padding-block: var(--section);
+}
+
+.meaning__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 7rem);
+}
+
+.meaning__word {
+  color: var(--burgundy);
+}
+
+.meaning__word svg {
+  width: 100%;
+  fill: currentColor;
+}
+
+.meaning__title {
+  color: var(--burgundy);
+}
+
+.meaning__text {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 48ch;
+  margin-block-start: 1.25rem;
+  font-size: var(--size-lead);
+}
+
+/* How to order */
+.steps {
+  padding-block: var(--section);
+  background: var(--cream-deep);
+}
+
+.steps__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem clamp(1.5rem, 4vw, 4rem);
+  margin-block-start: clamp(2rem, 4vw, 3.5rem);
+  counter-reset: step;
+}
+
+.steps__list li {
+  counter-increment: step;
+}
+
+.steps__list li::before {
+  content: counter(step);
+  display: block;
+  color: var(--burgundy);
+  font: 700 4.5rem / 1.1 var(--font-display);
+}
+
+.steps__list h3 {
+  margin-block-end: 0.4rem;
+  font-size: 1.45rem;
+}
+
+.steps .title {
+  color: var(--burgundy);
+}
+
+@media (max-width: 760px) {
+  .meaning__layout,
+  .steps__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .meaning__word svg {
+    width: 82%;
+    margin-inline: auto;
+  }
+
+  .steps__list li {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+  }
+
+  .steps__list li::before {
+    grid-row: span 2;
+    font-size: 3.25rem;
+  }
+}

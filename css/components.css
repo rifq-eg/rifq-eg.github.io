@@ -1,0 +1,287 @@
+/* Shared pieces: buttons, size chips, quantity stepper, form fields, dialogs, toast. */
+
+/* Button */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 2rem;
+  background: var(--burgundy);
+  color: var(--cream-light);
+  font-weight: 500;
+  text-decoration: none;
+  clip-path: var(--stroke-shape);
+  transition: background-color 0.25s, clip-path 0.35s var(--ease);
+}
+
+.button:hover {
+  background: var(--burgundy-deep);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.button:focus-visible {
+  outline-color: var(--cream-light);
+  outline-offset: -6px;
+}
+
+.button--wide {
+  width: 100%;
+}
+
+.button--quiet {
+  background: var(--cream-deep);
+  color: var(--ink);
+}
+
+.button--quiet:hover {
+  background: #d3bb92;
+}
+
+.button--quiet:focus-visible {
+  outline-color: var(--burgundy);
+}
+
+.text-button {
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+.text-button:hover {
+  text-decoration-thickness: 2px;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+}
+
+.icon-button svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Size chips */
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.sizes label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 2.9rem;
+  height: 2.75rem;
+  padding-inline: 0.6rem;
+  border: 1.5px solid rgb(92 30 47 / 0.28);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.sizes input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sizes label:hover {
+  border-color: var(--burgundy);
+}
+
+.sizes label:has(:checked) {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--cream-light);
+}
+
+.sizes label:has(:focus-visible) {
+  outline: 3px solid var(--burgundy);
+  outline-offset: 2px;
+}
+
+/* Quantity stepper */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid rgb(92 30 47 / 0.28);
+}
+
+.stepper button {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.stepper button:hover {
+  background: var(--cream-deep);
+}
+
+.stepper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.stepper output {
+  min-width: 2rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Form field */
+.field {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+.field > label {
+  font-weight: 500;
+}
+
+.field small {
+  color: var(--ink-soft);
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.6rem 0.9rem;
+  border: 1.5px solid rgb(92 30 47 / 0.3);
+  border-radius: 0;
+  background: var(--cream-light);
+}
+
+.field select {
+  appearance: none;
+  padding-inline-end: 2.5rem;
+  background: var(--cream-light)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%235c1e2f' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right 0.9rem center / 0.75rem;
+}
+
+[dir="rtl"] .field select {
+  background-position-x: 0.9rem;
+}
+
+.field textarea {
+  min-height: 5.5rem;
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 0;
+  border-color: var(--burgundy);
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--alert);
+}
+
+.field__error {
+  color: var(--alert);
+  font-size: 0.9rem;
+}
+
+.field__error:empty {
+  display: none;
+}
+
+/* Dialogs */
+.dialog {
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: var(--cream);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+
+.dialog::backdrop {
+  background: rgb(46 14 24 / 0.62);
+}
+
+.dialog[open]::backdrop {
+  animation: fade-in 0.3s;
+}
+
+.dialog__close {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  z-index: 3;
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  inset-block-end: 1.25rem;
+  inset-inline: 1rem;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: fit-content;
+  max-width: calc(100% - 2rem);
+  margin-inline: auto;
+  padding: 0.6rem 1.75rem;
+  background: var(--burgundy-deep);
+  color: var(--cream-light);
+  clip-path: var(--stroke-shape);
+  transform: translateY(200%);
+  visibility: hidden;
+  transition: transform 0.45s var(--ease), visibility 0.45s;
+}
+
+.toast.is-visible {
+  transform: none;
+  visibility: visible;
+}
+
+.toast :focus-visible {
+  outline-color: var(--cream-light);
+  outline-offset: 0;
+}
+
+/* The hoodie that travels to the cart */
+.flying-hoodie {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+}

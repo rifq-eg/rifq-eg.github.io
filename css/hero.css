@@ -1,0 +1,161 @@
+.hero {
+  position: relative;
+  overflow: clip;
+}
+
+.hero__copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1.5rem 4rem;
+  padding-block: clamp(1.25rem, 3vw, 2.5rem) 0;
+}
+
+.hero__title {
+  color: var(--burgundy);
+  font-size: var(--size-display);
+  line-height: 1.1;
+}
+
+.hero__side {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  padding-block-end: 0.75rem;
+}
+
+.hero__lead {
+  max-width: 34ch;
+  font-size: var(--size-lead);
+}
+
+/* Hoodies on a ring. The script gives each one --x (-1 to 1, side to
+   side) and --near (1 in front, 0 at the back). */
+.lineup {
+  --hoodie: min(29vw, 50svh, 29rem);
+  --radius: min(33vw, 34rem);
+  margin-block-start: clamp(0.5rem, 1.5vw, 1.5rem);
+  padding-block-end: 1.5rem;
+}
+
+.lineup__ring {
+  position: relative;
+  height: calc(var(--hoodie) * 1.1);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lineup__ring:active {
+  cursor: grabbing;
+}
+
+.lineup__item {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--hoodie);
+  margin-left: calc(var(--hoodie) / -2);
+  cursor: inherit;
+  transform: translate(calc(var(--x) * var(--radius)), calc((var(--near) - 1) * 24%))
+    scale(calc(0.56 + var(--near) * 0.44));
+  transform-origin: 50% 100%;
+  transition: transform 1s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lineup.is-turning .lineup__item {
+  transition: none;
+}
+
+/* Gathered in the middle until the intro ends, then they open into the ring */
+.is-intro .lineup__item {
+  transform: translate(0, 20%) scale(0.6);
+}
+
+.lineup__item img {
+  width: 100%;
+  filter: drop-shadow(0 16px 18px rgb(46 14 24 / 0.28));
+  transform-origin: 50% 100%;
+  transition: transform 0.5s var(--ease);
+}
+
+@media (hover: hover) {
+  .lineup__item:hover img {
+    transform: scale(1.05);
+  }
+}
+
+.lineup__item.is-grown img {
+  transform: scale(1.14);
+}
+
+.lineup__bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  direction: ltr;
+  margin-block-start: 0.75rem;
+}
+
+.lineup__caption {
+  display: grid;
+  justify-items: center;
+  min-width: 13rem;
+}
+
+.lineup__name {
+  color: var(--burgundy);
+  font: 700 1.5rem / 1.4 var(--font-display);
+  unicode-bidi: plaintext;
+}
+
+.lineup__arrow {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3rem;
+  background: var(--burgundy);
+  color: var(--cream-light);
+  clip-path: var(--stroke-shape);
+}
+
+.lineup__arrow:hover {
+  background: var(--burgundy-deep);
+}
+
+.lineup__arrow:focus-visible {
+  outline-color: var(--cream-light);
+  outline-offset: -5px;
+}
+
+.lineup__arrow svg {
+  width: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+@media (max-width: 760px) {
+  .hero__copy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero__title {
+    font-size: clamp(3.1rem, 16vw, 5rem);
+  }
+
+  .lineup {
+    --hoodie: min(62vw, 24rem);
+    --radius: 37vw;
+    margin-block-start: 1.75rem;
+  }
+
+  .lineup__caption {
+    min-width: 11rem;
+  }
+}

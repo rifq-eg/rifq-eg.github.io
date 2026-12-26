@@ -1,0 +1,181 @@
+/* Brand guide page only */
+.guide section {
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+
+.guide .title {
+  color: var(--burgundy);
+}
+
+.guide .lead {
+  max-width: 56ch;
+  margin-block: 1rem 2.5rem;
+  font-size: var(--size-lead);
+}
+
+.guide figcaption {
+  padding-block-start: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.guide .guide__cover {
+  display: grid;
+  align-content: space-between;
+  gap: 3rem;
+  min-height: 92vh;
+  padding-block: clamp(2rem, 5vw, 4rem);
+  background: var(--burgundy);
+  color: var(--cream);
+}
+
+.guide__cover img {
+  width: min(78vw, 66vh);
+  margin-inline: auto;
+}
+
+.guide__cover p {
+  max-width: 40ch;
+  font-size: var(--size-lead);
+}
+
+/* Logo */
+.marks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.marks__plate {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.15;
+}
+
+.marks__plate img {
+  width: 52%;
+}
+
+.clear-space {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem 4rem;
+  margin-block-start: 3.5rem;
+}
+
+.guide .clear-space figcaption {
+  max-width: 40ch;
+  font-size: var(--size-lead);
+}
+
+.clear {
+  padding: 10%;
+  background: repeating-linear-gradient(135deg, transparent 0 9px, rgb(92 30 47 / 0.16) 9px 10px);
+  outline: 1px dashed var(--burgundy);
+}
+
+.clear img {
+  width: 100%;
+  background: var(--cream);
+}
+
+/* Colour */
+.palette {
+  display: grid;
+  grid-template-columns: 5fr 4fr 2fr 2fr;
+  min-height: 24rem;
+}
+
+.palette li {
+  display: grid;
+  align-content: end;
+  padding: 1.25rem;
+}
+
+.palette strong {
+  font: 700 1.5rem / 1.4 var(--font-display);
+}
+
+/* Type */
+.specimen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem;
+}
+
+.specimen__display {
+  color: var(--burgundy);
+  font: 700 clamp(3.2rem, 8vw, 7rem) / 1.2 var(--font-display);
+}
+
+.specimen__body {
+  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+  line-height: 1.6;
+}
+
+/* Pattern */
+.patterns {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+}
+
+.patterns div {
+  min-height: 22rem;
+}
+
+/* Uses */
+.uses {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.uses svg {
+  width: 100%;
+  background: var(--cream-deep);
+}
+
+.uses .uses__wide {
+  grid-column: span 2;
+}
+
+/* Voice */
+.voice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 4rem;
+}
+
+.voice h3 {
+  margin-block-end: 0.75rem;
+  color: var(--burgundy);
+  font-size: 1.5rem;
+}
+
+.voice li {
+  padding-block: 0.7rem;
+  border-block-start: 1px solid rgb(92 30 47 / 0.25);
+}
+
+@media (max-width: 760px) {
+  .marks,
+  .clear-space,
+  .specimen,
+  .patterns,
+  .voice {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .palette {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .palette li {
+    min-height: 7rem;
+  }
+
+  .uses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}

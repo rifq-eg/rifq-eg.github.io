@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>رِفق | هوديز معمولة بعناية</title>
+  <meta name="claude:search" content="An online shop for Rifq (رفق), an Arabic hoodie brand in cream and burgundy. Visitors watch the word being written on opening, browse regular, boxy, oversized and zipper hoodies in Arabic or English, add sizes to a cart and send the order as a WhatsApp message.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="رِفق: هوديز ريجولر وبوكسي وأوفرسايز وبسوستة، معمولة بعناية. اطلب على واتساب.">
+  <meta name="theme-color" content="#5c1e2f">
+  <meta property="og:title" content="رِفق | هوديز معمولة بعناية">
+  <meta property="og:description" content="اختار قصّتك ولونك. راحة في كل تفصيلة.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/brand/rifq-icon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Readex+Pro:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/collection.css">
+  <link rel="stylesheet" href="css/details.css">
+  <link rel="stylesheet" href="css/story.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/checkout.css">
+
+  <!-- The intro covers the page only when scripts can take it away again -->
+  <script>document.documentElement.classList.add("js", "is-intro");</script>
+</head>
+<body>
+  <!-- The logo, drawn once and reused everywhere with <use href="#logo"> -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 1300 1130">
+      <path d="M770 164C659 175 646 26 750 16C856 6 874 153 770 164Z"/>
+      <path d="M308 388C302 364 295 339 288 315C335 290 483 217 530 233C576 248 571 313 565 350C479 363 394 377 308 388Z"/>
+      <path d="M43 547C81 551 118 554 156 558C119 700 108 882 312 864C357 860 405 846 436 810C456 787 462 760 463 731C425 743 381 736 349 713C321 692 305 661 301 627C292 544 356 456 444 465C473 468 498 482 516 504C535 527 545 555 554 583C608 583 709 595 747 547C756 537 759 525 762 513C594 506 596 270 738 249C766 245 794 250 817 267C908 333 896 535 853 625C838 658 814 687 784 707C720 751 638 751 563 751C556 818 535 885 489 936C438 992 362 1017 288 1020C126 1025 21 936 12 772C7 696 22 620 43 547Z"/>
+      <path d="M861 921C854 885 847 848 838 812C987 763 1117 667 1201 533C1229 548 1259 561 1287 576C1223 791 1093 914 861 921Z"/>
+      <path d="M901 1115C897 1096 894 1077 890 1058C975 1048 1060 1026 1138 991C1145 1008 1153 1027 1160 1045C1078 1081 991 1105 901 1115Z"/>
+    </symbol>
+  </svg>
+
+  <!-- Opening animation -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__half intro__half--top"></div>
+    <div class="intro__half intro__half--bottom"></div>
+    <svg class="intro__word" viewBox="0 0 1300 1130">
+      <defs>
+        <!-- White pen strokes uncover the letters, one after the other -->
+        <mask id="pen" maskUnits="userSpaceOnUse" x="-50" y="-50" width="1400" height="1250">
+          <path class="intro__pen" pathLength="1" stroke-width="210" style="--delay: 0.75s; --time: 0.6s" d="M1290 480C1190 690 1040 820 790 885"/>
+          <path class="intro__pen" pathLength="1" stroke-width="340" style="--delay: 1.2s; --time: 0.45s" d="M740 220V480"/>
+          <path class="intro__pen" pathLength="1" stroke-width="250" style="--delay: 1.5s; --time: 0.5s" d="M835 465C850 610 760 628 540 630"/>
+          <path class="intro__pen" pathLength="1" stroke-width="200" style="--delay: 0.95s; --time: 0.8s" d="M112 520C75 640 40 790 110 880C190 970 370 960 450 890C510 830 512 740 512 640"/>
+          <path class="intro__pen" pathLength="1" stroke-width="290" style="--delay: 1.7s; --time: 0.4s" d="M565 590H296"/>
+        </mask>
+        <!-- Fine diagonal lines, like satin stitch -->
+        <pattern id="stitch" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+          <rect width="11" height="11" fill="currentColor"/>
+          <rect width="2.5" height="11" fill="#5c1e2f" opacity="0.13"/>
+        </pattern>
+      </defs>
+      <path class="intro__thread" pathLength="1" style="--delay: 0.1s" d="M1080 -1900C1080 -1100 1420 -600 1245 548"/>
+      <path class="intro__thread" pathLength="1" style="--delay: 0.3s" d="M330 3000C330 2100 -420 1300 100 552"/>
+      <g mask="url(#pen)" fill="url(#stitch)">
+        <path d="M43 547C81 551 118 554 156 558C119 700 108 882 312 864C357 860 405 846 436 810C456 787 462 760 463 731C425 743 381 736 349 713C321 692 305 661 301 627C292 544 356 456 444 465C473 468 498 482 516 504C535 527 545 555 554 583C608 583 709 595 747 547C756 537 759 525 762 513C594 506 596 270 738 249C766 245 794 250 817 267C908 333 896 535 853 625C838 658 814 687 784 707C720 751 638 751 563 751C556 818 535 885 489 936C438 992 362 1017 288 1020C126 1025 21 936 12 772C7 696 22 620 43 547Z"/>
+        <path d="M861 921C854 885 847 848 838 812C987 763 1117 667 1201 533C1229 548 1259 561 1287 576C1223 791 1093 914 861 921Z"/>
+      </g>
+      <path class="intro__mark intro__mark--above" fill="url(#stitch)" style="--delay: 2.1s" d="M770 164C659 175 646 26 750 16C856 6 874 153 770 164Z"/>
+      <path class="intro__mark intro__mark--above" fill="url(#stitch)" style="--delay: 2.25s" d="M308 388C302 364 295 339 288 315C335 290 483 217 530 233C576 248 571 313 565 350C479 363 394 377 308 388Z"/>
+      <path class="intro__mark intro__mark--below" fill="url(#stitch)" style="--delay: 2.4s" d="M901 1115C897 1096 894 1077 890 1058C975 1048 1060 1026 1138 991C1145 1008 1153 1027 1160 1045C1078 1081 991 1105 901 1115Z"/>
+    </svg>
+  </div>
+
+  <a class="skip-link" href="#hoodies" data-i18n="skip">روح للهوديز</a>
+
+  <header class="header">
+    <div class="wrap header__row">
+      <nav class="header__nav" data-i18n-attr="aria-label:nav.main">
+        <a href="#hoodies" data-i18n="nav.hoodies">الهوديز</a>
+        <a href="#details" data-i18n="nav.details">التفاصيل</a>
+        <a href="#meaning" data-i18n="nav.meaning">معنى الاسم</a>
+        <a href="#order" data-i18n="nav.order">إزاي تطلب</a>
+      </nav>
+      <a class="header__logo" href="#top" data-i18n-attr="aria-label:nav.home">
+        <svg viewBox="0 0 1300 1130" aria-hidden="true"><use href="#logo"/></svg>
+      </a>
+      <div class="header__tools">
+        <button type="button" class="header__language" id="language-button" data-i18n="language.switch" data-i18n-attr="aria-label:language.label">English</button>
+        <button type="button" class="icon-button header__cart" id="cart-button" data-open-cart>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></svg>
+          <span class="header__count" id="cart-count" hidden></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero__copy">
+        <h1 class="hero__title" data-i18n="hero.title">رفقًا بنفسك.</h1>
+        <div class="hero__side">
+          <p class="hero__lead" data-i18n="hero.lead">هوديز معمولة بعناية، بقصّات وألوان تشبهك. اختار اللي يريّحك، وسيب الباقي علينا.</p>
+          <a class="button" href="#hoodies" data-i18n="hero.button">شوف الهوديز</a>
+        </div>
+      </div>
+      <div class="lineup" id="lineup"></div>
+    </section>
+
+    <section class="collection" id="hoodies">
+      <div class="wrap">
+        <div class="collection__head">
+          <h2 class="title" data-i18n="collection.title">اختار قصّتك، وبعدها لونك</h2>
+          <p id="fit-intro"></p>
+        </div>
+        <div class="fit-tabs" id="fit-tabs" role="tablist" data-i18n-attr="aria-label:collection.fits"></div>
+        <div class="collection__grid" id="collection-grid" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <section class="details" id="details">
+      <div class="wrap details__layout">
+        <div class="details__copy">
+          <h2 class="title" data-i18n="details.title">الرِفق في التفاصيل</h2>
+          <ul class="details__list" id="details-list"></ul>
+        </div>
+        <div class="details__view">
+          <img id="details-image" src="assets/img/oversized-grey.webp" width="1080" height="1116" loading="lazy" alt="">
+        </div>
+      </div>
+    </section>
+
+    <section class="meaning" id="meaning">
+      <div class="wrap meaning__layout">
+        <div class="meaning__word">
+          <svg viewBox="0 0 1300 1130" aria-hidden="true"><use href="#logo"/></svg>
+        </div>
+        <div>
+          <h2 class="title meaning__title" data-i18n="meaning.title">رِفْق: لِين الجانب، ولُطف في الفعل</h2>
+          <div class="meaning__text">
+            <p data-i18n="meaning.first">كلمة عربية من ثلاث حروف. بنقولها لما نوصّي حد على حد: خليك رفيق بيه.</p>
+            <p data-i18n="meaning.second">كتبناها على الهودي عشان تفتكرها كل ما تلبسه، وتبدأ بنفسك.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps" id="order">
+      <div class="wrap">
+        <h2 class="title" data-i18n="steps.title">الأوردر في ثلاث خطوات</h2>
+        <ol class="steps__list">
+          <li>
+            <h3 data-i18n="steps.choose.title">اختار</h3>
+            <p data-i18n="steps.choose.text">القصّة واللون والمقاس، وأضفهم للسلة.</p>
+          </li>
+          <li>
+            <h3 data-i18n="steps.fill.title">اكتب بياناتك</h3>
+            <p data-i18n="steps.fill.text">الاسم والموبايل والعنوان، مرة واحدة بس.</p>
+          </li>
+          <li>
+            <h3 data-i18n="steps.send.title">ابعت على واتساب</h3>
+            <p data-i18n="steps.send.text">الرسالة بتتكتب لوحدها بكل تفاصيل الأوردر. إنت بس دوس إرسال.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__layout">
+        <div>
+          <svg class="footer__logo" viewBox="0 0 1300 1130" role="img" aria-label="رفق"><use href="#logo"/></svg>
+          <p class="footer__line" data-i18n="footer.line">راحة في كل تفصيلة.</p>
+        </div>
+        <div class="footer__links">
+          <a href="#hoodies" data-i18n="nav.hoodies">الهوديز</a>
+          <a href="#order" data-i18n="nav.order">إزاي تطلب</a>
+          <a href="https://wa.me/abn_farag2003" target="_blank" rel="noopener" data-whatsapp-link data-i18n="footer.whatsapp">كلّمنا على واتساب</a>
+        </div>
+      </div>
+      <p class="footer__end" data-i18n="footer.rights">رِفق، 2026</p>
+    </div>
+  </footer>
+
+  <!-- One hoodie, up close -->
+  <dialog class="dialog product-dialog" id="product-dialog" aria-labelledby="product-dialog-name">
+    <button type="button" class="icon-button dialog__close" data-close data-i18n-attr="aria-label:close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div class="product-dialog__layout"></div>
+  </dialog>
+
+  <!-- Cart -->
+  <dialog class="dialog cart" id="cart" aria-labelledby="cart-title">
+    <div class="cart__head">
+      <h2 id="cart-title" data-i18n="cart.title">سلتك</h2>
+      <button type="button" class="icon-button dialog__close" data-close data-i18n-attr="aria-label:close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <div class="cart__items" id="cart-items"></div>
+    <div class="cart__foot" id="cart-foot">
+      <p class="total"><span data-i18n="cart.total">الإجمالي</span><span id="cart-total"></span></p>
+      <p class="note" data-i18n="cart.shipping">الشحن مش محسوب، وهيتأكد معاك على واتساب.</p>
+      <button type="button" class="button button--wide" id="cart-checkout" data-i18n="cart.checkout">كمّل الأوردر</button>
+    </div>
+  </dialog>
+
+  <!-- Delivery details, then the ready WhatsApp message -->
+  <dialog class="dialog checkout" id="checkout" aria-labelledby="checkout-title">
+    <button type="button" class="icon-button dialog__close" data-close data-i18n-attr="aria-label:close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+
+    <div class="checkout__layout" id="checkout-order">
+      <form class="checkout__form" id="checkout-form" novalidate>
+        <h2 class="checkout__title" id="checkout-title" data-i18n="checkout.title">بيانات التوصيل</h2>
+        <div class="checkout__fields">
+            <div class="field field--full">
+              <label for="field-name"><span data-i18n="checkout.name">الاسم بالكامل</span></label>
+              <input id="field-name" name="name" type="text" autocomplete="name" aria-describedby="field-name-error">
+              <p class="field__error" id="field-name-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="field-phone"><span data-i18n="checkout.phone">رقم الموبايل</span></label>
+              <input id="field-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" aria-describedby="field-phone-error">
+              <p class="field__error" id="field-phone-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="field-phone2"><span data-i18n="checkout.phone2">رقم تاني</span> <small data-i18n="checkout.optional">(اختياري)</small></label>
+              <input id="field-phone2" name="phone2" type="tel" inputmode="tel" dir="ltr" aria-describedby="field-phone2-error">
+              <p class="field__error" id="field-phone2-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="field-governorate"><span data-i18n="checkout.governorate">المحافظة</span></label>
+              <select id="field-governorate" name="governorate" aria-describedby="field-governorate-error"></select>
+              <p class="field__error" id="field-governorate-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="field-city"><span data-i18n="checkout.city">المدينة أو المنطقة</span></label>
+              <input id="field-city" name="city" type="text" autocomplete="address-level2" aria-describedby="field-city-error">
+              <p class="field__error" id="field-city-error" role="alert"></p>
+            </div>
+            <div class="field field--full">
+              <label for="field-address"><span data-i18n="checkout.address">العنوان بالتفصيل</span></label>
+              <small id="field-address-hint" data-i18n="checkout.addressHint">الشارع، رقم العمارة، الدور والشقة، وعلامة مميزة</small>
+              <textarea id="field-address" name="address" autocomplete="street-address" rows="2" aria-describedby="field-address-hint field-address-error"></textarea>
+              <p class="field__error" id="field-address-error" role="alert"></p>
+            </div>
+            <div class="field field--full">
+              <label for="field-notes"><span data-i18n="checkout.notes">ملاحظات</span> <small data-i18n="checkout.optional">(اختياري)</small></label>
+              <textarea id="field-notes" name="notes" rows="2"></textarea>
+            </div>
+        </div>
+        <button type="submit" class="button button--wide" data-i18n="checkout.submit">ابعت الأوردر على واتساب</button>
+      </form>
+      <aside class="checkout__summary">
+        <h3 data-i18n="checkout.summary">الأوردر</h3>
+        <ul id="checkout-summary"></ul>
+        <p class="total"><span data-i18n="cart.total">الإجمالي</span><span id="checkout-total"></span></p>
+        <p class="note" data-i18n="cart.shipping">الشحن مش محسوب، وهيتأكد معاك على واتساب.</p>
+        <p class="note" data-i18n="checkout.privacy">بياناتك بتتكتب في رسالة واتساب بس، والموقع مش بيبعتها لأي مكان تاني.</p>
+      </aside>
+    </div>
+
+    <div class="checkout__done" id="checkout-done" hidden>
+      <h2 class="checkout__title" data-i18n="done.title">فاضل دوسة واحدة</h2>
+      <p id="checkout-done-text"></p>
+      <div class="checkout__actions">
+        <a class="button" id="checkout-open" href="https://wa.me/abn_farag2003" target="_blank" rel="noopener" data-i18n="done.open">افتح واتساب</a>
+        <button type="button" class="button button--quiet" id="checkout-copy" data-i18n="done.copy">انسخ الرسالة</button>
+      </div>
+      <pre class="checkout__message" id="checkout-message"></pre>
+      <div class="checkout__actions">
+        <button type="button" class="text-button" id="checkout-clear" data-i18n="done.clear">بعتها، فضّي السلة</button>
+        <button type="button" class="text-button" id="checkout-back" data-i18n="done.back">عدّل البيانات</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status">
+    <span id="toast-text"></span>
+    <button type="button" class="text-button" data-open-cart data-i18n="cart.open">افتح السلة</button>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data/fits.js"></script>
+  <script src="js/data/colors.js"></script>
+  <script src="js/data/details.js"></script>
+  <script src="js/data/governorates.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/i18n/ar.js"></script>
+  <script src="js/i18n/en.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/store/cart.js"></script>
+  <script src="js/whatsapp.js"></script>
+  <script src="js/ui/shared.js"></script>
+  <script src="js/ui/intro.js"></script>
+  <script src="js/ui/header.js"></script>
+  <script src="js/ui/hero.js"></script>
+  <script src="js/ui/collection.js"></script>
+  <script src="js/ui/details.js"></script>
+  <script src="js/ui/product-dialog.js"></script>
+  <script src="js/ui/cart-drawer.js"></script>
+  <script src="js/ui/checkout.js"></script>
+</body>
+</html>

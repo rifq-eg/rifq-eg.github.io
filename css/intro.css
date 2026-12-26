@@ -1,0 +1,122 @@
+/* Opening: one thread falls from above and writes رف, another rises from
+   below and writes ق. They meet, the dots land, and the screen parts. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  place-items: center;
+  overflow: hidden;
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.js .intro {
+  display: grid;
+  /* Safety net: never leave the shop covered if a script fails. */
+  animation: intro-give-up 0s 9s forwards;
+}
+
+.intro__half {
+  position: absolute;
+  inset-inline: 0;
+  height: 50.2%;
+  background: var(--burgundy);
+  transition: transform 1s var(--ease-soft);
+}
+
+.intro__half--top {
+  inset-block-start: 0;
+}
+
+.intro__half--bottom {
+  inset-block-end: 0;
+}
+
+.intro__word {
+  position: relative;
+  width: min(68vw, 62vh, 40rem);
+  overflow: visible;
+  transition: transform 1s var(--ease-soft), color 0.6s 0.15s;
+}
+
+.intro__pen {
+  fill: none;
+  stroke: #fff;
+  stroke-dasharray: 1 1.2;
+  stroke-dashoffset: 1.02;
+  animation: write var(--time) var(--delay) cubic-bezier(0.5, 0.1, 0.3, 1) forwards;
+}
+
+.intro__thread {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 1 3;
+  stroke-dashoffset: 1.02;
+  animation: pull-through 1.5s var(--delay) cubic-bezier(0.55, 0, 0.45, 1) forwards;
+}
+
+.intro__mark {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: land 0.6s var(--delay) var(--ease) forwards;
+}
+
+.intro__mark--above {
+  --from: -420px;
+}
+
+.intro__mark--below {
+  --from: 420px;
+}
+
+.intro.is-leaving {
+  pointer-events: none;
+}
+
+.intro.is-leaving .intro__half--top {
+  transform: translateY(-100%);
+}
+
+.intro.is-leaving .intro__half--bottom {
+  transform: translateY(100%);
+}
+
+.intro.is-leaving .intro__word {
+  color: var(--burgundy);
+}
+
+@keyframes write {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pull-through {
+  50% {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -1.02;
+  }
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(var(--from)) scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-give-up {
+  to {
+    visibility: hidden;
+  }
+}
