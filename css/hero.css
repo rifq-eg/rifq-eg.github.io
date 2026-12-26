@@ -39,7 +39,7 @@
 }
 
 .lineup__ring {
-  isolation: isolate;
+
   position: relative;
   height: calc(var(--hoodie) * 1.1);
   cursor: grab;
